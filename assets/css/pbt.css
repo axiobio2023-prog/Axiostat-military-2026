@@ -1,0 +1,257 @@
+/* PBT (Protonated Bioadhesive Technology) branding, military version of the logo.
+   1. .pbt-hero / .pbt-hero__badge: the PBT logo beside a product hero image
+      (homepage and all product pages except Trainer Pack).
+   2. .pbt-heading: "Powered by PBT" heading on technology.html.
+   Logo: /assets/graphics/pbt/pbt-logo-military.svg (and -on-dark.svg for dark heroes) */
+
+/* ---------- 1. Product hero badge ----------
+   The logo's tan drop sits flush against the pack's left edge: no overlap, no gap,
+   and the drop's top lines up with the pack's top.
+   In the logo SVG the drop's right edge is at 82.35% of the file's width (the "TM"
+   sticks out past it) and the drop's top is 2.38% of the width below the file's top.
+   Each product image has transparent padding, so its pack position is given as a
+   fraction of the image (measured from the image's alpha channel):
+     --pack-e  pack's left edge     --pack-t  pack's top
+   --pbt-w is the logo width. --pbt-pad is extra room on the left (phones only),
+   so the logo does not run off a narrow screen. */
+
+.pbt-hero,
+.products .section1.home-hero .hero-product-figure {
+  --pbt-w: 86px;
+  --pbt-pad: 0px;
+  --pack-e: 0.022; /* Z-Fold MIL300 pack */
+  --pack-t: 0.036;
+}
+
+.pbt-hero--rolled {
+  --pack-e: 0.15;
+  --pack-t: 0.072;
+}
+
+.pbt-hero--patch {
+  --pack-e: 0.056;
+  --pack-t: 0.039;
+}
+
+.pbt-hero {
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--pbt-pad);
+}
+
+.pbt-hero > .img_product {
+  display: block;
+  max-width: 100%;
+}
+
+/* Root L150 / MIL88 pages: the wrapper is a flex item, so the image's mt-2 margin
+   stays inside it and would push the image below the logo. Move it to the wrapper. */
+.hero-product-stack > .pbt-hero {
+  margin-top: 0.5rem;
+}
+
+.hero-product-stack > .pbt-hero > .img_product.mt-2 {
+  margin-top: 0 !important;
+}
+
+.pbt-hero__badge {
+  position: absolute;
+  z-index: 3;
+  /* (100% - pad) is the image width; % in top is the image height */
+  left: calc(
+    var(--pbt-pad) + (100% - var(--pbt-pad)) * var(--pack-e) - var(--pbt-w) *
+      0.8235
+  );
+  top: calc(100% * var(--pack-t) - var(--pbt-w) * 0.0238);
+  width: var(--pbt-w);
+  height: auto;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+  animation: pbtBadgeIn 0.6s ease 0.45s both;
+}
+
+/* Homepage: the "New Packaging" ribbon sits just above the PBT logo, centred on
+   the drop. Positioned with bottom (not transform) so its entrance animation,
+   which uses transform, still works. */
+.products .section1.home-hero .hero-product-figure {
+  --tag-w: 76px;
+  padding-left: var(--pbt-pad);
+}
+
+.products .section1.home-hero .hero-product-figure .hero-new-tag {
+  top: auto;
+  left: calc(
+    var(--pbt-pad) + (100% - var(--pbt-pad)) * var(--pack-e) - var(--pbt-w) *
+      0.8235 + var(--pbt-w) * 0.4118 - var(--tag-w) / 2
+  );
+  bottom: calc(100% - 100% * var(--pack-t) + 6px);
+  width: var(--tag-w);
+  padding: 0.5em 0.4em 0.45em;
+  font-size: 0.64rem;
+  animation-delay: 0.75s;
+}
+
+.products .section1.home-hero .hero-pack-disclaimer {
+  left: var(--pbt-pad);
+}
+
+@keyframes pbtBadgeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Matches the theme's own breakpoint where hero images become 90% wide.
+   Phones have little side gutter, so the logo + pack group gets left padding
+   (only as much as the logo needs beyond the image's own transparent margin)
+   and the group stays centred. */
+@media (max-width: 768px) {
+  .pbt-hero,
+  .products .section1.home-hero .hero-product-figure {
+    --pbt-w: 54px;
+  }
+
+  .products .section1 .pbt-hero {
+    --pbt-pad: 38px;
+    width: 90%;
+  }
+
+  .products .section1 .pbt-hero--patch {
+    --pbt-pad: 28px;
+  }
+
+  .products .section1 .pbt-hero--rolled {
+    --pbt-pad: 0px; /* the image's own transparent margin is wide enough */
+  }
+
+  .products .section1 .pbt-hero > .img_product {
+    width: 100%;
+  }
+
+  .products .section1.home-hero .hero-product-figure {
+    --pbt-pad: 30px;
+    --tag-w: 52px;
+    width: calc(min(300px, 80vw) + var(--pbt-pad));
+  }
+
+  .products .section1.home-hero .hero-product-figure .hero-new-tag {
+    font-size: 0.43rem;
+  }
+}
+
+/* ---------- 2. Technology page heading ---------- */
+
+.pbt-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.75rem;
+  margin: 0 auto 1.75rem;
+  text-align: left;
+}
+
+.pbt-heading__logo {
+  flex: none;
+  width: 104px;
+  height: auto;
+}
+
+.pbt-heading__divider {
+  flex: none;
+  align-self: stretch;
+  width: 1px;
+  margin: 0.35rem 0;
+  background: rgba(173, 143, 108, 0.45);
+}
+
+.pbt-heading__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.pbt-heading__eyebrow {
+  color: #ad8f6c;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.pbt-heading__title {
+  margin: 0;
+  color: #111;
+  font-size: 2.6rem;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.1;
+}
+
+.pbt-heading__title span {
+  color: #ad8f6c;
+  white-space: nowrap;
+}
+
+.pbt-heading__title sup {
+  font-size: 0.45em;
+  top: -1.1em;
+}
+
+@media (max-width: 991px) {
+  .pbt-heading {
+    gap: 1.25rem;
+  }
+
+  .pbt-heading__logo {
+    width: 84px;
+  }
+
+  .pbt-heading__title {
+    font-size: 2rem;
+  }
+}
+
+/* Phones: logo above, text centred, no vertical divider. */
+@media (max-width: 575px) {
+  .pbt-heading {
+    flex-direction: column;
+    gap: 0.9rem;
+    text-align: center;
+  }
+
+  .pbt-heading__logo {
+    width: 76px;
+  }
+
+  .pbt-heading__divider {
+    display: none;
+  }
+
+  .pbt-heading__text {
+    align-items: center;
+  }
+
+  .pbt-heading__eyebrow {
+    font-size: 0.8rem;
+  }
+
+  .pbt-heading__title {
+    font-size: 1.55rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pbt-hero__badge {
+    animation: none;
+  }
+}
